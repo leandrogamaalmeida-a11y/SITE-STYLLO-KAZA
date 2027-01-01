@@ -26,7 +26,7 @@
 
     <style>
         :root {
-            --toolbar-height: 54px;
+            --toolbar-height: 0px;
             --navbar-height: 78px;
             --cream: #F9F8F6;
             --sand: #EAE5DE;
@@ -749,35 +749,7 @@
         }
     </style>
 </head>
-<body class="editor-active">
-
-    <!-- Notificações Toast -->
-    <div id="toast-container"></div>
-
-    <!-- Botão flutuante para retornar ao Modo Editor -->
-    <button id="return-edit-btn" type="button" class="hidden" onclick="window.toggleEditorMode()">
-        <i class="fa-solid fa-pen-to-square"></i> Voltar a Editar
-    </button>
-
-    <!-- 1. BARRA DO EDITOR (#editor-toolbar) -->
-    <div id="editor-toolbar">
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-            <span class="toolbar-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Modo Editor</span>
-            <span class="toolbar-hint">Duplo clique em textos • Clique em imagens e links</span>
-        </div>
-        <div class="toolbar-actions">
-            <button type="button" class="tb-btn tb-btn-green" onclick="window.toggleEditorMode()"><i class="fa-solid fa-eye"></i> Pré-visualizar / Publicar</button>
-            <button type="button" class="tb-btn tb-btn-gold-outline" onclick="window.openNewTextModal()"><i class="fa-solid fa-plus"></i> Novo Texto</button>
-            <button type="button" class="tb-btn tb-btn-gold-outline" onclick="window.openNewImageModal()"><i class="fa-solid fa-image"></i> Nova Imagem</button>
-            <button type="button" class="tb-btn tb-btn-gold-outline" onclick="window.openNewCardModal('cozinhas')"><i class="fa-solid fa-square-plus"></i> Novo Card</button>
-            <button type="button" class="tb-btn tb-btn-gold-outline" onclick="window.openNewCategoryModal()"><i class="fa-solid fa-folder-plus"></i> Nova Categoria</button>
-            <button type="button" id="undo-btn" class="tb-btn tb-btn-dark" onclick="window.undoChange()" title="Desfazer (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i> Desfazer</button>
-            <button type="button" id="redo-btn" class="tb-btn tb-btn-dark" onclick="window.redoChange()" title="Refazer (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i> Refazer</button>
-            <button type="button" class="tb-btn tb-btn-gold" onclick="window.saveToIndexedDB()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
-            <button type="button" class="tb-btn tb-btn-red" onclick="window.clearIndexedDBCache()"><i class="fa-solid fa-trash-can"></i> Limpar Cache</button>
-            <button type="button" class="tb-btn tb-btn-blue" onclick="window.exportPublishedHTML()"><i class="fa-solid fa-download"></i> Exportar HTML</button>
-        </div>
-    </div>
+<body>
 
     <!-- 2. CABEÇALHO FIXO (#navbar) -->
     <header id="navbar">
@@ -855,30 +827,24 @@
                             <h2 data-editable="text" class="font-serif section-title">Cozinhas Planejadas</h2>
                             <p data-editable="text" class="section-desc">Ilhas gourmet, torres quentes embutidas e acabamentos em laca fosca ou madeira nobre.</p>
                         </div>
-                        <button type="button" class="editor-only btn-primary-dark" onclick="window.openNewCardModal('cozinhas')">
-                            <i class="fa-solid fa-plus"></i> Novo Card
-                        </button>
                     </div>
                     <div class="carousel-wrap">
                         <button type="button" class="carousel-arrow prev" onclick="window.scrollCarousel('cozinhas-grid', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
                         <button type="button" class="carousel-arrow next" onclick="window.scrollCarousel('cozinhas-grid', 1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                         <div id="cozinhas-grid" class="carousel-track no-scrollbar">
                             <article data-card-id="cozinha-1" class="project-card card-light">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('cozinha-1')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%23232220'/%3E%3Crect x='60' y='80' width='680' height='360' fill='%2333302C'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23F9F8F6' font-family='Georgia,serif' font-size='34'%3ECozinha Gourmet%3C/text%3E%3C/svg%3E" alt="Cozinha Gourmet" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Cozinha Gourmet Contemporânea</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Ilha central integrada com iluminação em LED e ferragens com amortecimento.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('cozinha-1')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="cozinha-2" class="project-card card-light">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('cozinha-2')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%232B2825'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23B08D57' font-family='Georgia,serif' font-size='34'%3ECozinha Compacta%3C/text%3E%3C/svg%3E" alt="Cozinha Compacta" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Cozinha Compacta Inteligente</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Aproveitamento total de espaços com despenseiros deslizantes e laca acetinada.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('cozinha-2')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="cozinha-3" class="project-card card-light">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('cozinha-3')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%231E1D1B'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23EAE5DE' font-family='Georgia,serif' font-size='34'%3EEspa%C3%A7o Gourmet%3C/text%3E%3C/svg%3E" alt="Espaço Gourmet" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Espaço Gourmet Brava</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Adega climatizada sob medida, painéis ripados e acabamento resistente à umidade.</p>
@@ -896,30 +862,24 @@
                             <h2 data-editable="text" class="font-serif section-title">Dormitórios &amp; Closets</h2>
                             <p data-editable="text" class="section-desc">Closets em vidro reflecta bronze, iluminação sensorizada e conforto para sua suíte.</p>
                         </div>
-                        <button type="button" class="editor-only btn-primary-dark" onclick="window.openNewCardModal('dormitorios')">
-                            <i class="fa-solid fa-plus"></i> Novo Card
-                        </button>
                     </div>
                     <div class="carousel-wrap">
                         <button type="button" class="carousel-arrow prev" onclick="window.scrollCarousel('dormitorios-grid', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
                         <button type="button" class="carousel-arrow next" onclick="window.scrollCarousel('dormitorios-grid', 1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                         <div id="dormitorios-grid" class="carousel-track no-scrollbar">
                             <article data-card-id="dormitorio-1" class="project-card card-light">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('dormitorio-1')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%2322211F'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23F9F8F6' font-family='Georgia,serif' font-size='34'%3ESu%C3%ADte Master%3C/text%3E%3C/svg%3E" alt="Suíte Master" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Suíte Master &amp; Cabeceira</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Painéis estofados integrados com mesas de cabeceira suspensas e iluminação quente.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('dormitorio-1')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="dormitorio-2" class="project-card card-light">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('dormitorio-2')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%231A1A1A'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23B08D57' font-family='Georgia,serif' font-size='34'%3ECloset Reflecta%3C/text%3E%3C/svg%3E" alt="Closet Reflecta" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Closet com Vidro Reflecta</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Portas em perfil slim, divisórias para joias e cabideiros iluminados.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('dormitorio-2')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="dormitorio-3" class="project-card card-light">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('dormitorio-3')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%232D2A26'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23EAE5DE' font-family='Georgia,serif' font-size='34'%3EDormit%C3%B3rio Infantil%3C/text%3E%3C/svg%3E" alt="Dormitório Infantil" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Dormitório Juvenil &amp; Estudo</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Bancada ergonômica, nichos iluminados e roupeiro de alta durabilidade.</p>
@@ -941,30 +901,24 @@
                             <h2 data-editable="text" class="font-serif section-title">Salas &amp; Painéis</h2>
                             <p data-editable="text" class="section-desc">Livings integrados, painéis ripados e estantes desenhadas para valorizar sua arquitetura.</p>
                         </div>
-                        <button type="button" class="editor-only btn-primary-dark" onclick="window.openNewCardModal('salas')">
-                            <i class="fa-solid fa-plus"></i> Novo Card
-                        </button>
                     </div>
                     <div class="carousel-wrap">
                         <button type="button" class="carousel-arrow prev" onclick="window.scrollCarousel('salas-grid', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
                         <button type="button" class="carousel-arrow next" onclick="window.scrollCarousel('salas-grid', 1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                         <div id="salas-grid" class="carousel-track no-scrollbar">
                             <article data-card-id="sala-1" class="project-card card-cream">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('sala-1')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%23252321'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23F9F8F6' font-family='Georgia,serif' font-size='34'%3ELiving Integrado%3C/text%3E%3C/svg%3E" alt="Living Integrado" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Living Beira-Rio</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Painel em madeira natural com nichos iluminados e rack suspenso minimalista.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('sala-1')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="sala-2" class="project-card card-cream">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('sala-2')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%231C1B19'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23B08D57' font-family='Georgia,serif' font-size='34'%3EHome Theater%3C/text%3E%3C/svg%3E" alt="Home Theater" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Home Theater &amp; Lareira</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Integração de eletrônicos com fiação oculta e acabamento em pedra e laca.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('sala-2')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="sala-3" class="project-card card-cream">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('sala-3')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%232E2B27'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23EAE5DE' font-family='Georgia,serif' font-size='34'%3EPainel Ripado%3C/text%3E%3C/svg%3E" alt="Painel Ripado" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Painel Ripado com Porta Oculta</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Solução contínua que esconde o acesso à área íntima com elegância.</p>
@@ -982,30 +936,24 @@
                             <h2 data-editable="text" class="font-serif section-title">Corporativo &amp; Especiais</h2>
                             <p data-editable="text" class="section-desc">Escritórios executivos, clínicas e recepções projetadas para transmitir sofisticação.</p>
                         </div>
-                        <button type="button" class="editor-only btn-primary-dark" onclick="window.openNewCardModal('corporativo')">
-                            <i class="fa-solid fa-plus"></i> Novo Card
-                        </button>
                     </div>
                     <div class="carousel-wrap">
                         <button type="button" class="carousel-arrow prev" onclick="window.scrollCarousel('corporativo-grid', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
                         <button type="button" class="carousel-arrow next" onclick="window.scrollCarousel('corporativo-grid', 1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                         <div id="corporativo-grid" class="carousel-track no-scrollbar">
                             <article data-card-id="corp-1" class="project-card card-cream">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('corp-1')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%231A1A1A'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23F9F8F6' font-family='Georgia,serif' font-size='34'%3EHome Office%3C/text%3E%3C/svg%3E" alt="Home Office" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Escritório Executivo</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Mesa sob medida, estante iluminada e ergonomia para alta produtividade.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('corp-1')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="corp-2" class="project-card card-cream">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('corp-2')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%23282624'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23B08D57' font-family='Georgia,serif' font-size='34'%3ERecep%C3%A7%C3%A3o Cl%C3%ADnica%3C/text%3E%3C/svg%3E" alt="Recepção Clínica" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Recepção Boutique</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Balcão escultural em laca e detalhes metálicos dourados.</p>
                                 <button type="button" class="card-detail-btn" onclick="window.openDetailPage('corp-2')">Ver detalhes &rarr;</button>
                             </article>
                             <article data-card-id="corp-3" class="project-card card-cream">
-                                <button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('corp-3')" title="Excluir card"><i class="fa-solid fa-trash"></i></button>
                                 <img data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%2321201E'/%3E%3Ctext x='400' y='265' text-anchor='middle' fill='%23EAE5DE' font-family='Georgia,serif' font-size='34'%3ESala de Reuni%C3%A3o%3C/text%3E%3C/svg%3E" alt="Sala de Reunião" class="editable-img">
                                 <h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">Sala de Reuniões</h3>
                                 <p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">Passa-cabos discretos, acústica planejada e acabamento amadeirado nobre.</p>
@@ -1058,9 +1006,6 @@
                             <span data-editable="text" style="color:#737373;">Excelente atendimento em Itajaí</span>
                         </div>
                     </div>
-                    <button type="button" class="editor-only btn-primary-dark" onclick="window.openNewReviewModal()">
-                        <i class="fa-solid fa-plus"></i> Novo Depoimento
-                    </button>
                 </div>
 
                 <div class="carousel-wrap">
@@ -1068,7 +1013,6 @@
                     <button type="button" class="carousel-arrow next" onclick="window.scrollCarousel('reviews-track', 1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                     <div id="reviews-track" class="carousel-track no-scrollbar">
                         <article class="review-card">
-                            <button type="button" class="editor-only card-delete-btn" onclick="window.deleteReview(this)" title="Excluir depoimento"><i class="fa-solid fa-trash"></i></button>
                             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
                                 <span data-editable="text" style="font-weight:600;font-size:0.9rem;">Mariana Silva</span>
                                 <span style="color:#F59E0B;font-size:0.75rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
@@ -1077,7 +1021,6 @@
                             <button type="button" class="card-detail-btn" style="margin-top:0.55rem;font-size:0.7rem;" onclick="window.toggleReviewExpand(this)">Leia mais</button>
                         </article>
                         <article class="review-card">
-                            <button type="button" class="editor-only card-delete-btn" onclick="window.deleteReview(this)" title="Excluir depoimento"><i class="fa-solid fa-trash"></i></button>
                             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
                                 <span data-editable="text" style="font-weight:600;font-size:0.9rem;">Carlos Eduardo</span>
                                 <span style="color:#F59E0B;font-size:0.75rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
@@ -1086,7 +1029,6 @@
                             <button type="button" class="card-detail-btn" style="margin-top:0.55rem;font-size:0.7rem;" onclick="window.toggleReviewExpand(this)">Leia mais</button>
                         </article>
                         <article class="review-card">
-                            <button type="button" class="editor-only card-delete-btn" onclick="window.deleteReview(this)" title="Excluir depoimento"><i class="fa-solid fa-trash"></i></button>
                             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
                                 <span data-editable="text" style="font-weight:600;font-size:0.9rem;">Fernanda Oliveira</span>
                                 <span style="color:#F59E0B;font-size:0.75rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
@@ -1113,10 +1055,6 @@
                 <div class="showroom-banner">
                     <img id="showroom-banner-img" data-editable="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 720'%3E%3Crect width='1400' height='720' fill='%23242321'/%3E%3Crect x='140' y='110' width='1120' height='480' fill='%2333302C' stroke='%23B08D57' stroke-opacity='0.45'/%3E%3Ctext x='700' y='320' text-anchor='middle' fill='%23F9F8F6' font-family='Georgia,serif' font-size='56'%3ESHOWROOM STYLLO KAZA%3C/text%3E%3Ctext x='700' y='385' text-anchor='middle' fill='%23B08D57' font-family='sans-serif' font-size='22' letter-spacing='6'%3EITAJA%C3%8D %E2%80%A2 SANTA CATARINA%3C/text%3E%3C/svg%3E" alt="Fachada Showroom Styllo Kaza" class="editable-img">
                     <div class="showroom-gradient"></div>
-                    <button type="button" class="editor-only showroom-edit-btn" onclick="window.openImageEditor(document.getElementById('showroom-banner-img'))">
-                        <i class="fa-solid fa-camera"></i>
-                        <span>Editar Foto do Showroom</span>
-                    </button>
                     <div class="showroom-address-overlay">
                         <span data-editable="text" class="eyebrow eyebrow-light" style="margin-bottom:0.45rem;">NOSSO SHOWROOM</span>
                         <p data-editable="text" class="font-serif" style="font-size:clamp(1.2rem,2.4vw,1.75rem);font-weight:700;color:#FFFFFF;line-height:1.3;max-width:44rem;margin:0;">Rua João Gaya, 110 – Vila Operária, Itajaí – SC, 88303-210</p>
@@ -1179,21 +1117,12 @@
                 </button>
                 <div style="display:flex;align-items:center;gap:0.5rem;">
                     <span id="detail-category-badge" class="eyebrow">Projeto</span>
-                    <button type="button" class="editor-only tb-btn tb-btn-gold" onclick="window.saveDetailPage()">
-                        <i class="fa-solid fa-floppy-disk"></i> Salvar Detalhes
-                    </button>
                 </div>
             </div>
         </div>
 
         <article class="container-narrow" style="padding:3rem 0 4rem;">
             <div id="detail-main-column" style="display:flex;flex-direction:column;gap:1.5rem;"></div>
-
-            <div class="editor-only" style="display:flex;flex-wrap:wrap;gap:0.75rem;padding-top:1.75rem;margin-top:2rem;border-top:1px solid var(--sand);">
-                <button type="button" class="btn-primary-dark" onclick="window.addDetailTextBlock()"><i class="fa-solid fa-plus"></i> Novo Bloco de Texto</button>
-                <button type="button" class="tb-btn tb-btn-gold" onclick="window.triggerAddDetailImage()"><i class="fa-solid fa-image"></i> Nova Imagem</button>
-                <input type="file" id="detail-image-upload" accept="image/*" class="hidden" onchange="window.handleDetailImageUpload(event)">
-            </div>
         </article>
     </div>
 
@@ -1226,256 +1155,6 @@
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         <span>ACESSAR PROJETO</span>
                     </a>
-                    <button type="button" class="editor-only tb-btn tb-btn-gold-outline" style="justify-content:center;width:100%;max-width:16rem;" onclick="window.openLinkEditor(document.getElementById('client-access-project-link'))">
-                        <i class="fa-solid fa-link"></i> Editar Link
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Nova Categoria / Coleção -->
-    <div id="new-category-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-sm" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('new-category-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 1rem;">Nova Categoria / Coleção</h3>
-            <div style="display:flex;flex-direction:column;gap:0.85rem;">
-                <div><label class="m-label">Etiqueta (ex: Coleção 05)</label><input id="new-cat-eyebrow" type="text" class="m-input" placeholder="Coleção 05"></div>
-                <div><label class="m-label">Título da Categoria</label><input id="new-cat-title" type="text" class="m-input" placeholder="Ex: Banheiros & Lavabos"></div>
-                <div><label class="m-label">Descrição Curta</label><textarea id="new-cat-desc" rows="2" class="m-input" placeholder="Breve descrição da categoria..."></textarea></div>
-                <div>
-                    <label class="m-label">Cor de Fundo</label>
-                    <select id="new-cat-bg" class="m-input">
-                        <option value="cream">Creme</option>
-                        <option value="white">Branco</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="m-label">Posicionamento na Página</label>
-                    <select id="new-cat-position" class="m-input"></select>
-                </div>
-                <div style="display:flex;gap:0.75rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.createNewCategory()">Criar Categoria</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('new-category-modal')">Cancelar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Novo Card -->
-    <div id="new-card-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-sm" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('new-card-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 1rem;">Novo Card de Projeto</h3>
-            <div style="display:flex;flex-direction:column;gap:0.85rem;">
-                <div>
-                    <label class="m-label">Categoria / Carrossel</label>
-                    <select id="new-card-category" class="m-input">
-                        <option value="cozinhas">Cozinhas Planejadas</option>
-                        <option value="dormitorios">Dormitórios &amp; Closets</option>
-                        <option value="salas">Salas &amp; Painéis</option>
-                        <option value="corporativo">Corporativo &amp; Especiais</option>
-                    </select>
-                </div>
-                <div><label class="m-label">Título</label><input id="new-card-title" type="text" class="m-input" placeholder="Ex: Cozinha Ilha Central"></div>
-                <div><label class="m-label">Descrição Curta</label><textarea id="new-card-desc" rows="3" class="m-input" placeholder="Breve descrição do projeto..."></textarea></div>
-                <div><label class="m-label">Upload de Imagem</label><input id="new-card-file" type="file" accept="image/*" class="m-input" onchange="window.previewNewCardFile(event)"></div>
-                <div><label class="m-label">Ou URL da Imagem</label><input id="new-card-url" type="text" class="m-input" placeholder="https://..."></div>
-                <div style="display:flex;gap:0.75rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.createProjectCard()">Criar Card</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('new-card-modal')">Cancelar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Novo Depoimento -->
-    <div id="new-review-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-sm" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('new-review-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 1rem;">Novo Depoimento</h3>
-            <div style="display:flex;flex-direction:column;gap:0.85rem;">
-                <div><label class="m-label">Nome do Cliente</label><input id="new-review-name" type="text" class="m-input" placeholder="Ex: João Pedro"></div>
-                <div>
-                    <label class="m-label">Avaliação (Estrelas)</label>
-                    <select id="new-review-stars" class="m-input">
-                        <option value="5" selected>5 estrelas</option>
-                        <option value="4">4 estrelas</option>
-                        <option value="3">3 estrelas</option>
-                        <option value="2">2 estrelas</option>
-                        <option value="1">1 estrela</option>
-                    </select>
-                </div>
-                <div><label class="m-label">Texto do Depoimento</label><textarea id="new-review-text" rows="4" class="m-input" placeholder="Digite o comentário..."></textarea></div>
-                <div style="display:flex;gap:0.75rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.addReviewCard()">Adicionar</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('new-review-modal')">Cancelar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Novo Texto -->
-    <div id="new-text-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-sm" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('new-text-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 1rem;">Adicionar Novo Texto</h3>
-            <div style="display:flex;flex-direction:column;gap:0.85rem;">
-                <div>
-                    <label class="m-label">Seção de Destino</label>
-                    <select id="new-text-section" class="m-input">
-                        <option value="inicio">Hero / Início</option>
-                        <option value="colecoes">Coleções</option>
-                        <option value="projetos">Projetos</option>
-                        <option value="quem-somos">Quem Somos</option>
-                        <option value="avaliacoes">Avaliações</option>
-                        <option value="contato">Fale Conosco</option>
-                    </select>
-                </div>
-                <div><label class="m-label">Texto</label><textarea id="new-text-content" rows="4" class="m-input" placeholder="Digite o texto..."></textarea></div>
-                <div style="display:flex;gap:0.75rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.addNewTextElement()">Adicionar</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('new-text-modal')">Cancelar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Nova Imagem -->
-    <div id="new-image-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-sm" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('new-image-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 1rem;">Adicionar Nova Imagem</h3>
-            <div style="display:flex;flex-direction:column;gap:0.85rem;">
-                <div>
-                    <label class="m-label">Seção de Destino</label>
-                    <select id="new-image-section" class="m-input">
-                        <option value="colecoes">Coleções</option>
-                        <option value="projetos">Projetos</option>
-                        <option value="quem-somos">Quem Somos</option>
-                        <option value="contato">Fale Conosco</option>
-                    </select>
-                </div>
-                <div><label class="m-label">Upload de Imagem</label><input id="new-image-file" type="file" accept="image/*" class="m-input" onchange="window.previewNewImageModalFile(event)"></div>
-                <div><label class="m-label">Ou URL da Imagem</label><input id="new-image-url" type="text" class="m-input" placeholder="https://..."></div>
-                <div style="display:flex;gap:0.75rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.addNewImageFromModal()">Adicionar</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('new-image-modal')">Cancelar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Editor de Texto -->
-    <div id="text-editor-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-lg" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('text-editor-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.4rem;font-weight:700;margin:0 0 0.75rem;">Editar Texto</h3>
-            <div style="background:#FFFFFF;border:1px solid var(--sand);padding:0.85rem;margin-bottom:1rem;min-height:54px;">
-                <div id="txt-preview" style="word-break:break-word;">Prévia</div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.8rem;">
-                <div><label class="m-label">Conteúdo</label><textarea id="txt-content" rows="3" class="m-input" oninput="window.updateTextPreview()"></textarea></div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;">
-                    <div>
-                        <label class="m-label">Fonte</label>
-                        <select id="txt-font" class="m-input" onchange="window.updateTextPreview()">
-                            <option value="'Inter', sans-serif">Inter (Moderna)</option>
-                            <option value="'Playfair Display', Georgia, serif">Playfair Display (Serifa)</option>
-                            <option value="Georgia, serif">Georgia</option>
-                            <option value="Arial, sans-serif">Arial</option>
-                            <option value="Verdana, sans-serif">Verdana</option>
-                            <option value="'Times New Roman', serif">Times New Roman</option>
-                            <option value="'Courier New', monospace">Courier New</option>
-                        </select>
-                    </div>
-                    <div><label class="m-label">Tamanho (px)</label><input id="txt-size" type="number" min="10" max="120" value="16" class="m-input" oninput="window.updateTextPreview()"></div>
-                    <div>
-                        <label class="m-label">Peso / Negrito</label>
-                        <select id="txt-weight" class="m-input" onchange="window.updateTextPreview()">
-                            <option value="300">Fino (300)</option>
-                            <option value="400">Normal (400)</option>
-                            <option value="500">Médio (500)</option>
-                            <option value="600">Semibold (600)</option>
-                            <option value="700">Negrito (700)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="m-label">Alinhamento</label>
-                        <select id="txt-align" class="m-input" onchange="window.updateTextPreview()">
-                            <option value="left">Esquerda</option>
-                            <option value="center">Centro</option>
-                            <option value="right">Direita</option>
-                            <option value="justify">Justificado</option>
-                        </select>
-                    </div>
-                    <div><label class="m-label">Cor da Fonte</label><input id="txt-color" type="color" value="#1A1A1A" class="m-input" style="height:2.4rem;padding:0.2rem;" oninput="window.updateTextPreview()"></div>
-                    <div>
-                        <label class="m-label">Transformação</label>
-                        <select id="txt-transform" class="m-input" onchange="window.updateTextPreview()">
-                            <option value="none">Normal</option>
-                            <option value="uppercase">MAIÚSCULAS</option>
-                            <option value="lowercase">minúsculas</option>
-                            <option value="capitalize">Primeira Maiúscula</option>
-                        </select>
-                    </div>
-                    <div><label class="m-label">Espaçamento Letras (px)</label><input id="txt-spacing" type="number" step="0.5" min="-2" max="20" value="0" class="m-input" oninput="window.updateTextPreview()"></div>
-                    <div><label class="m-label">Altura de Linha</label><input id="txt-line-height" type="number" step="0.1" min="0.8" max="3" value="1.4" class="m-input" oninput="window.updateTextPreview()"></div>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;padding:0.25rem 0;">
-                    <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;"><input id="txt-italic" type="checkbox" onchange="window.updateTextPreview()"> <em>Itálico</em></label>
-                    <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;"><input id="txt-underline" type="checkbox" onchange="window.updateTextPreview()"> <u>Sublinhado</u></label>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;padding-top:0.5rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.applyTextChanges()">Aplicar</button>
-                    <button type="button" class="tb-btn tb-btn-red" onclick="window.deleteActiveText()">Excluir</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('text-editor-modal')">Cancelar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Editor de Imagem -->
-    <div id="image-editor-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-lg" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('image-editor-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.4rem;font-weight:700;margin:0 0 0.75rem;">Editar Imagem</h3>
-            <div style="background:#E5E5E5;border:1px solid var(--sand);padding:0.75rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;min-height:140px;max-height:220px;overflow:hidden;">
-                <img id="img-preview" src="" alt="Prévia" style="max-height:195px;max-width:100%;object-fit:contain;">
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;">
-                <div style="grid-column:1/-1;"><label class="m-label">Upload de Arquivo (JPG, PNG, WEBP, GIF)</label><input id="img-file" type="file" accept="image/*" class="m-input" onchange="window.handleImageFileUpload(event)"></div>
-                <div style="grid-column:1/-1;"><label class="m-label">Ou URL da Imagem / GIF</label><input id="img-url" type="text" class="m-input" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Escala (50%-150%)</label><input id="img-scale" type="range" min="50" max="150" value="100" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Brilho</label><input id="img-bright" type="range" min="30" max="200" value="100" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Contraste</label><input id="img-contrast" type="range" min="30" max="200" value="100" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Saturação</label><input id="img-sat" type="range" min="0" max="200" value="100" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Blur (px)</label><input id="img-blur" type="range" min="0" max="10" step="0.5" value="0" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Opacidade (%)</label><input id="img-opacity" type="range" min="20" max="100" value="100" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Arredondamento (px)</label><input id="img-radius" type="range" min="0" max="60" value="0" style="width:100%;" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Borda (px)</label><input id="img-border-width" type="number" min="0" max="20" value="0" class="m-input" oninput="window.updateImgPreview()"></div>
-                <div><label class="m-label">Cor da Borda</label><input id="img-border-color" type="color" value="#B08D57" class="m-input" style="height:2.35rem;padding:0.2rem;" oninput="window.updateImgPreview()"></div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;padding-top:1.1rem;margin-top:1.1rem;border-top:1px solid var(--sand);">
-                <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.applyImageChanges()">Aplicar</button>
-                <button type="button" class="btn-secondary-light" onclick="window.resetImageFilters()">Resetar Filtros</button>
-                <button type="button" class="btn-secondary-light" onclick="window.closeModal('image-editor-modal')">Cancelar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Editor de Link -->
-    <div id="link-editor-modal" class="modal-backdrop hidden">
-        <div class="modal-card modal-sm" style="padding:1.5rem;">
-            <button type="button" class="modal-close" onclick="window.closeModal('link-editor-modal')">&times;</button>
-            <h3 class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.75rem;">Editar Link / Botão</h3>
-            <div style="display:flex;flex-direction:column;gap:0.85rem;">
-                <div><label class="m-label">URL de Destino</label><input id="lnk-url" type="text" class="m-input" placeholder="https://..."></div>
-                <div><label class="m-label">Texto do Botão</label><input id="lnk-title" type="text" class="m-input" placeholder="Ex: ACESSAR PROJETO"></div>
-                <label style="font-size:0.82rem;display:flex;align-items:center;gap:0.45rem;"><input id="lnk-blank" type="checkbox" checked> Abrir em nova aba</label>
-                <div style="display:flex;gap:0.75rem;">
-                    <button type="button" class="btn-primary-dark" style="flex:1;" onclick="window.saveLinkChanges()">Salvar Link</button>
-                    <button type="button" class="btn-secondary-light" onclick="window.closeModal('link-editor-modal')">Cancelar</button>
                 </div>
             </div>
         </div>
@@ -1485,35 +1164,9 @@
         (function () {
             'use strict';
 
-            // Stubs globais imediatos para evitar TypeError antes da inicialização completa
-            window.openImageEditor = window.openImageEditor || function () {};
-            window.openTextEditor = window.openTextEditor || function () {};
-            window.openLinkEditor = window.openLinkEditor || function () {};
-            window.handleImageFileUpload = window.handleImageFileUpload || function () {};
-            window.openNewCardModal = window.openNewCardModal || function () {};
-            window.openNewCategoryModal = window.openNewCategoryModal || function () {};
-            window.openNewReviewModal = window.openNewReviewModal || function () {};
-            window.openDetailPage = window.openDetailPage || function () {};
-            window.saveToIndexedDB = window.saveToIndexedDB || async function () {};
+            const isEditorActive = false;
 
-            const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%23232220'/%3E%3Ctext x='400' y='268' text-anchor='middle' fill='%23B08D57' font-family='Georgia,serif' font-size='34'%3ESTYLLO KAZA%3C/text%3E%3C/svg%3E";
-            const DB_NAME = 'StylloKazaDB';
-            const STORE_NAME = 'editorState';
-            const KEY_MAIN = 'sk_main_html';
-            const KEY_FOOTER = 'sk_footer_html';
-            const KEY_DETAILS = 'sk_details_map';
-
-            let isEditorActive = true;
-            let activeTextEl = null;
-            let activeImgEl = null;
-            let activeLinkEl = null;
-            let activeDetailId = null;
-            let uploadedNewCardUrl = '';
-            let uploadedNewImgUrl = '';
-            const historyStack = [];
-            let historyIndex = -1;
-
-            let cardDetailsData = {
+            const cardDetailsData = {
                 'cozinha-1': { category: 'Cozinhas Planejadas', title: 'Cozinha Gourmet Contemporânea', html: '<h1 data-editable="text" class="font-serif" style="font-size:2.35rem;margin:0;">Cozinha Gourmet Contemporânea</h1><p data-editable="text" style="color:#404040;line-height:1.75;font-size:1.05rem;">Projeto completo com ilha central integrada, torres quentes embutidas, iluminação LED e acabamento em laca acetinada.</p>' },
                 'cozinha-2': { category: 'Cozinhas Planejadas', title: 'Cozinha Compacta Inteligente', html: '<h1 data-editable="text" class="font-serif" style="font-size:2.35rem;margin:0;">Cozinha Compacta Inteligente</h1><p data-editable="text" style="color:#404040;line-height:1.75;font-size:1.05rem;">Aproveitamento máximo de espaço com despenseiros deslizantes e ferragens com amortecimento suave.</p>' },
                 'cozinha-3': { category: 'Cozinhas Planejadas', title: 'Espaço Gourmet Brava', html: '<h1 data-editable="text" class="font-serif" style="font-size:2.35rem;margin:0;">Espaço Gourmet Brava</h1><p data-editable="text" style="color:#404040;line-height:1.75;font-size:1.05rem;">Ambiente perfeito para receber, com adega sob medida e painéis resistentes à umidade.</p>' },
@@ -1530,330 +1183,20 @@
 
             const getEl = (id) => document.getElementById(id);
             const getVal = (id, f = '') => { const e = getEl(id); return e ? e.value : f; };
-            const setVal = (id, v) => { const e = getEl(id); if (e) e.value = v ?? ''; };
-
-            function rgbToHex(rgb) {
-                if (!rgb || rgb.startsWith('#')) return rgb || '#1A1A1A';
-                const m = rgb.match(/\d+/g);
-                if (!m || m.length < 3) return '#1A1A1A';
-                return '#' + m.slice(0, 3).map((x) => parseInt(x, 10).toString(16).padStart(2, '0')).join('');
-            }
-
-            function showToast(msg, type = 'info') {
-                const c = getEl('toast-container');
-                if (!c) return;
-                const d = document.createElement('div');
-                d.textContent = msg;
-                d.style.cssText = 'padding:0.65rem 1.2rem;border-radius:3px;font-size:0.8rem;font-weight:600;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,0.3);border:1px solid rgba(176,141,87,0.5);';
-                d.style.background = type === 'success' ? '#059669' : type === 'error' ? '#B91C1C' : '#1A1A1A';
-                c.appendChild(d);
-                setTimeout(() => d.remove(), 3200);
-            }
 
             function syncOffsets() {
-                const tb = getEl('editor-toolbar');
                 const nav = getEl('navbar');
-                const tbH = (isEditorActive && tb) ? Math.ceil(tb.getBoundingClientRect().height || 54) : 0;
                 const navH = nav ? Math.ceil(nav.getBoundingClientRect().height || 78) : 78;
-                document.documentElement.style.setProperty('--toolbar-height', tbH + 'px');
+                document.documentElement.style.setProperty('--toolbar-height', '0px');
                 document.documentElement.style.setProperty('--navbar-height', navH + 'px');
             }
 
-            // IndexedDB permanente com try/catch (não apaga automaticamente ao recarregar)
-            function openDB() {
-                return new Promise((resolve, reject) => {
-                    try {
-                        if (!('indexedDB' in window)) return reject(new Error('IndexedDB indisponível'));
-                        const req = indexedDB.open(DB_NAME, 1);
-                        req.onupgradeneeded = () => {
-                            const db = req.result;
-                            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
-                        };
-                        req.onsuccess = () => resolve(req.result);
-                        req.onerror = () => reject(req.error);
-                    } catch (err) { reject(err); }
-                });
-            }
-            async function dbGet(key) {
-                try {
-                    const db = await openDB();
-                    return await new Promise((resolve) => {
-                        const tx = db.transaction(STORE_NAME, 'readonly');
-                        const req = tx.objectStore(STORE_NAME).get(key);
-                        req.onsuccess = () => resolve(req.result);
-                        req.onerror = () => resolve(undefined);
-                    });
-                } catch (err) { return undefined; }
-            }
-            async function dbPut(key, val) {
-                try {
-                    const db = await openDB();
-                    return await new Promise((resolve) => {
-                        const tx = db.transaction(STORE_NAME, 'readwrite');
-                        tx.objectStore(STORE_NAME).put(val, key);
-                        tx.oncomplete = () => resolve(true);
-                        tx.onerror = () => resolve(false);
-                    });
-                } catch (err) { return false; }
-            }
-            async function dbClear() {
-                try {
-                    const db = await openDB();
-                    return await new Promise((resolve) => {
-                        const tx = db.transaction(STORE_NAME, 'readwrite');
-                        tx.objectStore(STORE_NAME).clear();
-                        tx.oncomplete = () => resolve(true);
-                        tx.onerror = () => resolve(false);
-                    });
-                } catch (err) { return false; }
-            }
-
-            function pushHistory() {
-                const main = getEl('main-site-content');
-                if (!main) return;
-                const snap = main.innerHTML;
-                if (historyStack[historyIndex] === snap) return;
-                historyStack.splice(historyIndex + 1);
-                historyStack.push(snap);
-                if (historyStack.length > 25) historyStack.shift();
-                historyIndex = historyStack.length - 1;
-                updateHistoryButtons();
-            }
-            function updateHistoryButtons() {
-                const u = getEl('undo-btn');
-                const r = getEl('redo-btn');
-                if (u) u.disabled = historyIndex <= 0;
-                if (r) r.disabled = historyIndex >= historyStack.length - 1;
-            }
-            window.undoChange = () => {
-                if (historyIndex <= 0) return;
-                historyIndex--;
-                const main = getEl('main-site-content');
-                if (main) main.innerHTML = historyStack[historyIndex];
-                updateHistoryButtons();
-            };
-            window.redoChange = () => {
-                if (historyIndex >= historyStack.length - 1) return;
-                historyIndex++;
-                const main = getEl('main-site-content');
-                if (main) main.innerHTML = historyStack[historyIndex];
-                updateHistoryButtons();
-            };
-
-            function readAndCompressImage(file, cb) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const raw = ev.target && ev.target.result;
-                    if (!raw) return;
-                    // Preserva GIFs animados sem passar pelo Canvas
-                    if (file.type === 'image/gif' || /\.gif$/i.test(file.name || '')) {
-                        cb(raw);
-                        return;
-                    }
-                    try {
-                        const img = new Image();
-                        img.onload = () => {
-                            try {
-                                const maxW = 1400;
-                                const scale = img.width > maxW ? maxW / img.width : 1;
-                                const canvas = document.createElement('canvas');
-                                canvas.width = Math.max(1, Math.round(img.width * scale));
-                                canvas.height = Math.max(1, Math.round(img.height * scale));
-                                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                                cb(canvas.toDataURL('image/jpeg', 0.85));
-                            } catch (e) { cb(raw); }
-                        };
-                        img.onerror = () => cb(raw);
-                        img.src = raw;
-                    } catch (e) { cb(raw); }
-                };
-                reader.readAsDataURL(file);
-            }
-
-            // Modais e Navegação
             window.openModal = (id) => { const m = getEl(id); if (m) m.classList.remove('hidden'); };
             window.closeModal = (id) => { const m = getEl(id); if (m) m.classList.add('hidden'); };
             window.openClientModal = () => window.openModal('client-area-modal');
             window.toggleMobileMenu = () => { const m = getEl('mobile-menu'); if (m) m.classList.toggle('hidden'); };
             window.scrollCarousel = (id, dir) => { const el = getEl(id); if (el) el.scrollBy({ left: dir * 420, behavior: 'smooth' }); };
 
-            window.toggleEditorMode = () => {
-                isEditorActive = !isEditorActive;
-                document.body.classList.toggle('editor-active', isEditorActive);
-                const tb = getEl('editor-toolbar');
-                const ret = getEl('return-edit-btn');
-                if (tb) tb.classList.toggle('hidden', !isEditorActive);
-                if (ret) ret.classList.toggle('hidden', isEditorActive);
-                syncOffsets();
-            };
-
-            // Editor de Texto completo
-            window.openTextEditor = (el) => {
-                if (!el) return;
-                activeTextEl = el;
-                const cs = getComputedStyle(el);
-                const ff = (cs.fontFamily || '').toLowerCase();
-                let fontVal = "'Inter', sans-serif";
-                if (ff.includes('playfair')) fontVal = "'Playfair Display', Georgia, serif";
-                else if (ff.includes('times')) fontVal = "'Times New Roman', serif";
-                else if (ff.includes('georgia')) fontVal = "Georgia, serif";
-                else if (ff.includes('verdana')) fontVal = "Verdana, sans-serif";
-                else if (ff.includes('courier')) fontVal = "'Courier New', monospace";
-                else if (ff.includes('arial')) fontVal = "Arial, sans-serif";
-
-                setVal('txt-content', el.textContent || '');
-                setVal('txt-font', fontVal);
-                setVal('txt-size', parseInt(cs.fontSize, 10) || 16);
-                setVal('txt-weight', cs.fontWeight >= 700 ? '700' : cs.fontWeight >= 600 ? '600' : cs.fontWeight >= 500 ? '500' : cs.fontWeight <= 300 ? '300' : '400');
-                setVal('txt-align', cs.textAlign || 'left');
-                setVal('txt-color', rgbToHex(cs.color));
-                setVal('txt-transform', cs.textTransform || 'none');
-                setVal('txt-spacing', cs.letterSpacing && cs.letterSpacing !== 'normal' ? parseFloat(cs.letterSpacing) : 0);
-                const lh = parseFloat(cs.lineHeight);
-                const fs = parseFloat(cs.fontSize) || 16;
-                setVal('txt-line-height', !isNaN(lh) ? (lh / fs).toFixed(1) : '1.4');
-                const itChk = getEl('txt-italic');
-                if (itChk) itChk.checked = cs.fontStyle === 'italic';
-                const unChk = getEl('txt-underline');
-                if (unChk) unChk.checked = (cs.textDecorationLine || '').includes('underline');
-
-                window.updateTextPreview();
-                window.openModal('text-editor-modal');
-            };
-            window.updateTextPreview = () => {
-                const p = getEl('txt-preview');
-                if (!p) return;
-                p.textContent = getVal('txt-content', '');
-                p.style.fontFamily = getVal('txt-font', "'Inter', sans-serif");
-                p.style.fontSize = (parseInt(getVal('txt-size', 16), 10) || 16) + 'px';
-                p.style.fontWeight = getVal('txt-weight', '400');
-                p.style.textAlign = getVal('txt-align', 'left');
-                p.style.color = getVal('txt-color', '#1A1A1A');
-                p.style.textTransform = getVal('txt-transform', 'none');
-                p.style.letterSpacing = (parseFloat(getVal('txt-spacing', 0)) || 0) + 'px';
-                p.style.lineHeight = getVal('txt-line-height', '1.4');
-                const itChk = getEl('txt-italic');
-                p.style.fontStyle = (itChk && itChk.checked) ? 'italic' : 'normal';
-                const unChk = getEl('txt-underline');
-                p.style.textDecoration = (unChk && unChk.checked) ? 'underline' : 'none';
-            };
-            window.applyTextChanges = () => {
-                if (!activeTextEl) return;
-                activeTextEl.textContent = getVal('txt-content', '');
-                activeTextEl.style.fontFamily = getVal('txt-font', "'Inter', sans-serif");
-                activeTextEl.style.fontSize = (parseInt(getVal('txt-size', 16), 10) || 16) + 'px';
-                activeTextEl.style.fontWeight = getVal('txt-weight', '400');
-                activeTextEl.style.textAlign = getVal('txt-align', 'left');
-                activeTextEl.style.color = getVal('txt-color', '#1A1A1A');
-                activeTextEl.style.textTransform = getVal('txt-transform', 'none');
-                activeTextEl.style.letterSpacing = (parseFloat(getVal('txt-spacing', 0)) || 0) + 'px';
-                activeTextEl.style.lineHeight = getVal('txt-line-height', '1.4');
-                const itChk = getEl('txt-italic');
-                activeTextEl.style.fontStyle = (itChk && itChk.checked) ? 'italic' : 'normal';
-                const unChk = getEl('txt-underline');
-                activeTextEl.style.textDecoration = (unChk && unChk.checked) ? 'underline' : 'none';
-                window.closeModal('text-editor-modal');
-                pushHistory();
-                showToast('Texto atualizado.', 'success');
-            };
-            window.deleteActiveText = () => {
-                if (!activeTextEl) return;
-                activeTextEl.remove();
-                activeTextEl = null;
-                window.closeModal('text-editor-modal');
-                pushHistory();
-            };
-
-            // Editor de Imagem
-            window.openImageEditor = (img) => {
-                if (!img || img.tagName !== 'IMG') return;
-                activeImgEl = img;
-                setVal('img-url', img.getAttribute('src') || '');
-                setVal('img-radius', parseInt(img.style.borderRadius, 10) || 0);
-                setVal('img-border-width', parseInt(img.style.borderWidth, 10) || 0);
-                window.updateImgPreview();
-                window.openModal('image-editor-modal');
-            };
-            window.handleImageFileUpload = (ev) => {
-                const file = ev && ev.target && ev.target.files && ev.target.files[0];
-                if (!file) return;
-                readAndCompressImage(file, (dataUrl) => {
-                    setVal('img-url', dataUrl);
-                    window.updateImgPreview();
-                    showToast('Imagem carregada.', 'success');
-                });
-            };
-            window.updateImgPreview = () => {
-                const p = getEl('img-preview');
-                if (!p) return;
-                p.src = getVal('img-url', '') || FALLBACK_SVG;
-                p.style.transform = `scale(${(parseInt(getVal('img-scale', 100), 10) || 100) / 100})`;
-                p.style.filter = `brightness(${getVal('img-bright', 100)}%) contrast(${getVal('img-contrast', 100)}%) saturate(${getVal('img-sat', 100)}%) blur(${getVal('img-blur', 0)}px)`;
-                p.style.opacity = (parseInt(getVal('img-opacity', 100), 10) || 100) / 100;
-                p.style.borderRadius = (parseInt(getVal('img-radius', 0), 10) || 0) + 'px';
-                const bw = parseInt(getVal('img-border-width', 0), 10) || 0;
-                p.style.border = bw > 0 ? `${bw}px solid ${getVal('img-border-color', '#B08D57')}` : 'none';
-            };
-            window.applyImageChanges = () => {
-                if (!activeImgEl) return;
-                activeImgEl.src = getVal('img-url', '').trim() || FALLBACK_SVG;
-                activeImgEl.style.transform = `scale(${(parseInt(getVal('img-scale', 100), 10) || 100) / 100})`;
-                activeImgEl.style.filter = `brightness(${getVal('img-bright', 100)}%) contrast(${getVal('img-contrast', 100)}%) saturate(${getVal('img-sat', 100)}%) blur(${getVal('img-blur', 0)}px)`;
-                activeImgEl.style.opacity = (parseInt(getVal('img-opacity', 100), 10) || 100) / 100;
-                activeImgEl.style.borderRadius = (parseInt(getVal('img-radius', 0), 10) || 0) + 'px';
-                const bw = parseInt(getVal('img-border-width', 0), 10) || 0;
-                activeImgEl.style.border = bw > 0 ? `${bw}px solid ${getVal('img-border-color', '#B08D57')}` : 'none';
-                window.closeModal('image-editor-modal');
-                pushHistory();
-                showToast('Imagem atualizada.', 'success');
-            };
-            window.resetImageFilters = () => {
-                setVal('img-scale', 100); setVal('img-bright', 100); setVal('img-contrast', 100);
-                setVal('img-sat', 100); setVal('img-blur', 0); setVal('img-opacity', 100);
-                setVal('img-radius', 0); setVal('img-border-width', 0);
-                window.updateImgPreview();
-            };
-
-            // Editor de Link
-            window.openLinkEditor = (el) => {
-                if (!el) return;
-                activeLinkEl = el;
-                const url = el.getAttribute('href') || el.dataset.href || '';
-                const sp = el.querySelector('span');
-                setVal('lnk-url', url);
-                setVal('lnk-title', sp ? sp.textContent.trim() : (el.tagName === 'BUTTON' ? el.textContent.trim() : ''));
-                const chk = getEl('lnk-blank');
-                if (chk) chk.checked = el.getAttribute('target') === '_blank';
-                window.openModal('link-editor-modal');
-            };
-            window.saveLinkChanges = () => {
-                if (!activeLinkEl) return;
-                const url = getVal('lnk-url', '').trim();
-                const title = getVal('lnk-title', '').trim();
-                if (url) {
-                    if (activeLinkEl.tagName === 'A') activeLinkEl.setAttribute('href', url);
-                    activeLinkEl.dataset.href = url;
-                }
-                if (title) {
-                    const sp = activeLinkEl.querySelector('span');
-                    if (sp) sp.textContent = title;
-                    else if (activeLinkEl.tagName === 'BUTTON') activeLinkEl.textContent = title;
-                }
-                if (activeLinkEl.tagName === 'A') {
-                    const chk = getEl('lnk-blank');
-                    if (chk && chk.checked) {
-                        activeLinkEl.setAttribute('target', '_blank');
-                        activeLinkEl.setAttribute('rel', 'noopener noreferrer');
-                    } else {
-                        activeLinkEl.removeAttribute('target');
-                    }
-                }
-                window.closeModal('link-editor-modal');
-                pushHistory();
-                showToast('Link salvo.', 'success');
-            };
-
-            // Formulário de Orçamento -> WhatsApp
             window.handleQuoteSubmit = (e) => {
                 e.preventDefault();
                 if (isEditorActive) return;
@@ -1862,180 +1205,14 @@
                 const name = getVal('quote-name', '').trim();
                 const phone = getVal('quote-phone', '').trim();
                 const msg = getVal('quote-message', '').trim();
-                const txt = `Olá, Styllo Kaza! Gostaria de solicitar um orçamento.\nNome: ${name}\nTelefone: ${phone}\nMensagem: ${msg}`;
+                const txt = `Olá, Styllo Kaza! Gostaria de solicitar um orçamento.
+Nome: ${name}
+Telefone: ${phone}
+Mensagem: ${msg}`;
                 const sep = base.includes('?') ? '&' : '?';
                 window.open(`${base}${sep}text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
             };
 
-            // Nova Categoria / Coleção com escolha de posicionamento
-            function syncCategorySelects() {
-                const cardSel = getEl('new-card-category');
-                const blocks = Array.from(document.querySelectorAll('[data-category-block]'));
-                if (cardSel) {
-                    const current = cardSel.value;
-                    cardSel.innerHTML = '';
-                    blocks.forEach((b) => {
-                        const slug = b.getAttribute('data-category-block');
-                        const titleEl = b.querySelector('.section-title');
-                        const opt = document.createElement('option');
-                        opt.value = slug;
-                        opt.textContent = titleEl ? titleEl.textContent.trim() : slug;
-                        cardSel.appendChild(opt);
-                    });
-                    if (current) cardSel.value = current;
-                }
-            }
-            window.openNewCategoryModal = () => {
-                const blocks = Array.from(document.querySelectorAll('[data-category-block]'));
-                const posSel = getEl('new-cat-position');
-                if (posSel) {
-                    posSel.innerHTML = '';
-                    const optStart = document.createElement('option');
-                    optStart.value = 'before:cozinhas';
-                    optStart.textContent = 'No início (Antes da Coleção 01)';
-                    posSel.appendChild(optStart);
-                    blocks.forEach((b) => {
-                        const slug = b.getAttribute('data-category-block');
-                        const titleEl = b.querySelector('.section-title');
-                        const opt = document.createElement('option');
-                        opt.value = 'after:' + slug;
-                        opt.textContent = 'Depois de: ' + (titleEl ? titleEl.textContent.trim() : slug);
-                        posSel.appendChild(opt);
-                    });
-                    const optEnd = document.createElement('option');
-                    optEnd.value = 'end';
-                    optEnd.textContent = 'No final (Antes de Quem Somos)';
-                    optEnd.selected = true;
-                    posSel.appendChild(optEnd);
-                }
-                const nextNum = String(blocks.length + 1).padStart(2, '0');
-                setVal('new-cat-eyebrow', `Coleção ${nextNum}`);
-                setVal('new-cat-title', '');
-                setVal('new-cat-desc', '');
-                setVal('new-cat-bg', 'cream');
-                window.openModal('new-category-modal');
-            };
-            window.createNewCategory = () => {
-                const eyebrow = getVal('new-cat-eyebrow', '').trim() || 'Nova Coleção';
-                const title = getVal('new-cat-title', '').trim() || 'Nova Categoria';
-                const desc = getVal('new-cat-desc', '').trim() || 'Projetos exclusivos sob medida.';
-                const bg = getVal('new-cat-bg', 'cream');
-                const pos = getVal('new-cat-position', 'end');
-                const slug = 'cat-' + Date.now();
-                const gridId = `${slug}-grid`;
-                const sectionEl = document.createElement('div');
-                sectionEl.setAttribute('data-category-block', slug);
-                sectionEl.style.marginBottom = '4.5rem';
-                sectionEl.innerHTML = `<div class="section-header"><div><span data-editable="text" class="eyebrow">${eyebrow}</span><h2 data-editable="text" class="font-serif section-title">${title}</h2><p data-editable="text" class="section-desc">${desc}</p></div><div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><button type="button" class="editor-only btn-primary-dark" onclick="window.openNewCardModal('${slug}')"><i class="fa-solid fa-plus"></i> Novo Card</button><button type="button" class="editor-only tb-btn tb-btn-red" onclick="window.deleteCategory('${slug}')" title="Excluir categoria"><i class="fa-solid fa-trash"></i></button></div></div><div class="carousel-wrap"><button type="button" class="carousel-arrow prev" onclick="window.scrollCarousel('${gridId}', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="carousel-arrow next" onclick="window.scrollCarousel('${gridId}', 1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button><div id="${gridId}" class="carousel-track no-scrollbar"></div></div>`;
-
-                if (pos.startsWith('before:')) {
-                    const targetSlug = pos.slice(7);
-                    const target = document.querySelector(`[data-category-block="${targetSlug}"]`);
-                    if (target && target.parentNode) target.parentNode.insertBefore(sectionEl, target);
-                } else if (pos.startsWith('after:')) {
-                    const targetSlug = pos.slice(6);
-                    const target = document.querySelector(`[data-category-block="${targetSlug}"]`);
-                    if (target && target.parentNode) target.parentNode.insertBefore(sectionEl, target.nextSibling);
-                } else {
-                    const quemSomos = getEl('quem-somos');
-                    const wrapSec = document.createElement('section');
-                    wrapSec.className = `section-pad ${bg === 'white' ? 'bg-white-sec' : 'bg-cream'}`;
-                    wrapSec.setAttribute('data-category-section-wrap', slug);
-                    const inner = document.createElement('div');
-                    inner.className = 'container-sk';
-                    sectionEl.style.marginBottom = '0';
-                    inner.appendChild(sectionEl);
-                    wrapSec.appendChild(inner);
-                    if (quemSomos && quemSomos.parentNode) quemSomos.parentNode.insertBefore(wrapSec, quemSomos);
-                }
-
-                syncCategorySelects();
-                window.closeModal('new-category-modal');
-                pushHistory();
-                showToast('Categoria criada!', 'success');
-            };
-            window.deleteCategory = (slug) => {
-                const wrap = document.querySelector(`[data-category-section-wrap="${slug}"]`);
-                const block = document.querySelector(`[data-category-block="${slug}"]`);
-                if (wrap) wrap.remove();
-                else if (block) block.remove();
-                syncCategorySelects();
-                pushHistory();
-                showToast('Categoria removida.', 'info');
-            };
-
-            // Novo Card
-            window.openNewCardModal = (cat) => {
-                syncCategorySelects();
-                uploadedNewCardUrl = '';
-                setVal('new-card-category', cat || 'cozinhas');
-                setVal('new-card-title', '');
-                setVal('new-card-desc', '');
-                setVal('new-card-url', '');
-                window.openModal('new-card-modal');
-            };
-            window.previewNewCardFile = (ev) => {
-                const file = ev && ev.target && ev.target.files && ev.target.files[0];
-                if (!file) return;
-                readAndCompressImage(file, (d) => { uploadedNewCardUrl = d; });
-            };
-            window.createProjectCard = () => {
-                const cat = getVal('new-card-category', 'cozinhas');
-                const grid = getEl(`${cat}-grid`);
-                if (!grid) return;
-                const id = `card-${Date.now()}`;
-                const title = getVal('new-card-title', '').trim() || 'Novo Projeto';
-                const desc = getVal('new-card-desc', '').trim() || 'Projeto planejado sob medida.';
-                const src = uploadedNewCardUrl || getVal('new-card-url', '').trim() || FALLBACK_SVG;
-                const styleClass = (cat === 'cozinhas' || cat === 'dormitorios') ? 'card-light' : 'card-cream';
-                const art = document.createElement('article');
-                art.setAttribute('data-card-id', id);
-                art.className = `project-card ${styleClass}`;
-                art.innerHTML = `<button type="button" class="editor-only card-delete-btn" onclick="window.deleteCard('${id}')" title="Excluir card"><i class="fa-solid fa-trash"></i></button><img data-editable="image" src="${src}" alt="${title}" class="editable-img"><h3 data-editable="text" class="font-serif" style="font-size:1.35rem;font-weight:700;margin:0 0 0.45rem;">${title}</h3><p data-editable="text" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0 0 1rem;">${desc}</p><button type="button" class="card-detail-btn" onclick="window.openDetailPage('${id}')">Ver detalhes &rarr;</button>`;
-                grid.appendChild(art);
-                cardDetailsData[id] = { category: cat, title, html: `<h1 data-editable="text" class="font-serif" style="font-size:2.35rem;margin:0;">${title}</h1><p data-editable="text" style="color:#404040;line-height:1.75;font-size:1.05rem;">${desc}</p>` };
-                window.closeModal('new-card-modal');
-                pushHistory();
-                showToast('Card criado com sucesso.', 'success');
-            };
-            window.deleteCard = (id) => {
-                const el = document.querySelector(`[data-card-id="${id}"]`);
-                if (el) el.remove();
-                delete cardDetailsData[id];
-                pushHistory();
-                showToast('Card removido.', 'info');
-            };
-
-            // Novo Depoimento
-            window.openNewReviewModal = () => {
-                setVal('new-review-name', '');
-                setVal('new-review-stars', '5');
-                setVal('new-review-text', '');
-                window.openModal('new-review-modal');
-            };
-            window.addReviewCard = () => {
-                const track = getEl('reviews-track');
-                if (!track) return;
-                const name = getVal('new-review-name', '').trim() || 'Cliente Styllo Kaza';
-                const starsCount = Math.min(5, Math.max(1, parseInt(getVal('new-review-stars', '5'), 10) || 5));
-                const fullText = getVal('new-review-text', '').trim() || 'Excelente atendimento e acabamento.';
-                const shortText = fullText.length > 105 ? fullText.slice(0, 105) + '...' : fullText;
-                let starsHtml = '';
-                for (let i = 0; i < 5; i++) starsHtml += i < starsCount ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
-                const card = document.createElement('article');
-                card.className = 'review-card';
-                card.innerHTML = `<button type="button" class="editor-only card-delete-btn" onclick="window.deleteReview(this)" title="Excluir depoimento"><i class="fa-solid fa-trash"></i></button><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;"><span data-editable="text" style="font-weight:600;font-size:0.9rem;">${name}</span><span style="color:#F59E0B;font-size:0.75rem;">${starsHtml}</span></div><p data-editable="text" data-full-text="${fullText.replace(/"/g, '&quot;')}" style="color:#525252;font-size:0.82rem;line-height:1.55;margin:0;">${shortText}</p><button type="button" class="card-detail-btn" style="margin-top:0.55rem;font-size:0.7rem;" onclick="window.toggleReviewExpand(this)">Leia mais</button>`;
-                track.appendChild(card);
-                window.closeModal('new-review-modal');
-                pushHistory();
-                showToast('Depoimento adicionado.', 'success');
-            };
-            window.deleteReview = (btn) => {
-                const c = btn && btn.closest('.review-card');
-                if (c) c.remove();
-                pushHistory();
-                showToast('Depoimento removido.', 'info');
-            };
             window.toggleReviewExpand = (btn) => {
                 const p = btn && btn.previousElementSibling;
                 if (!p) return;
@@ -2051,46 +1228,8 @@
                 }
             };
 
-            // Novo Texto e Nova Imagem
-            window.openNewTextModal = () => { setVal('new-text-content', ''); window.openModal('new-text-modal'); };
-            window.addNewTextElement = () => {
-                const sec = getEl(getVal('new-text-section', 'colecoes'));
-                if (!sec) return;
-                const box = sec.querySelector('.container-sk') || sec;
-                const p = document.createElement('p');
-                p.setAttribute('data-editable', 'text');
-                p.style.cssText = 'margin:1rem 0;font-size:1rem;line-height:1.65;';
-                p.textContent = getVal('new-text-content', '').trim() || 'Novo texto';
-                box.appendChild(p);
-                window.closeModal('new-text-modal');
-                pushHistory();
-                showToast('Texto adicionado.', 'success');
-            };
-            window.openNewImageModal = () => { uploadedNewImgUrl = ''; setVal('new-image-url', ''); window.openModal('new-image-modal'); };
-            window.previewNewImageModalFile = (ev) => {
-                const file = ev && ev.target && ev.target.files && ev.target.files[0];
-                if (!file) return;
-                readAndCompressImage(file, (d) => { uploadedNewImgUrl = d; });
-            };
-            window.addNewImageFromModal = () => {
-                const sec = getEl(getVal('new-image-section', 'colecoes'));
-                if (!sec) return;
-                const box = sec.querySelector('.container-sk') || sec;
-                const img = document.createElement('img');
-                img.setAttribute('data-editable', 'image');
-                img.className = 'editable-img';
-                img.src = uploadedNewImgUrl || getVal('new-image-url', '').trim() || FALLBACK_SVG;
-                img.style.cssText = 'width:100%;max-width:48rem;height:auto;display:block;margin:1.5rem auto;border-radius:4px;';
-                box.appendChild(img);
-                window.closeModal('new-image-modal');
-                pushHistory();
-                showToast('Imagem adicionada.', 'success');
-            };
-
-            // Página Editorial de Detalhes
             window.openDetailPage = (cardId) => {
-                activeDetailId = cardId;
-                const data = cardDetailsData[cardId] || { category: 'Projeto', title: 'Detalhes', html: '<h1 data-editable="text" class="font-serif" style="font-size:2.35rem;margin:0;">Detalhes do Projeto</h1><p data-editable="text">Clique duas vezes para editar este conteúdo.</p>' };
+                const data = cardDetailsData[cardId] || { category: 'Projeto', title: 'Detalhes', html: '<h1 data-editable="text" class="font-serif" style="font-size:2.35rem;margin:0;">Detalhes do Projeto</h1>' };
                 const badge = getEl('detail-category-badge');
                 const col = getEl('detail-main-column');
                 if (badge) badge.textContent = data.category || 'Projeto';
@@ -2109,127 +1248,9 @@
                 if (main) main.classList.remove('hidden');
                 syncOffsets();
             };
-            window.saveDetailPage = async () => {
-                if (!activeDetailId) return;
-                const col = getEl('detail-main-column');
-                if (col) {
-                    cardDetailsData[activeDetailId] = cardDetailsData[activeDetailId] || { category: 'Projeto', title: activeDetailId };
-                    cardDetailsData[activeDetailId].html = col.innerHTML;
-                }
-                await dbPut(KEY_DETAILS, cardDetailsData);
-                showToast('Detalhes salvos permanentemente!', 'success');
-            };
-            window.addDetailTextBlock = () => {
-                const col = getEl('detail-main-column');
-                if (!col) return;
-                const p = document.createElement('p');
-                p.setAttribute('data-editable', 'text');
-                p.style.cssText = 'color:#404040;line-height:1.75;font-size:1rem;margin:0;';
-                p.textContent = 'Novo bloco de texto editorial. Dê duplo clique para editar.';
-                col.appendChild(p);
-            };
-            window.triggerAddDetailImage = () => { const i = getEl('detail-image-upload'); if (i) i.click(); };
-            window.handleDetailImageUpload = (ev) => {
-                const file = ev && ev.target && ev.target.files && ev.target.files[0];
-                if (!file) return;
-                readAndCompressImage(file, (d) => {
-                    const col = getEl('detail-main-column');
-                    if (!col) return;
-                    const img = document.createElement('img');
-                    img.setAttribute('data-editable', 'image');
-                    img.className = 'editable-img';
-                    img.src = d;
-                    img.style.cssText = 'width:100%;height:auto;border-radius:4px;display:block;';
-                    col.appendChild(img);
-                });
-            };
-
-            // Persistência permanente e Exportação
-            window.saveToIndexedDB = async () => {
-                const main = getEl('main-site-content');
-                const footer = document.querySelector('footer');
-                const detail = getEl('detail-page-view');
-                if (detail && !detail.classList.contains('hidden') && activeDetailId) {
-                    const col = getEl('detail-main-column');
-                    if (col && cardDetailsData[activeDetailId]) cardDetailsData[activeDetailId].html = col.innerHTML;
-                }
-                if (main) await dbPut(KEY_MAIN, main.innerHTML);
-                if (footer) await dbPut(KEY_FOOTER, footer.innerHTML);
-                await dbPut(KEY_DETAILS, cardDetailsData);
-                showToast('Alterações salvas permanentemente no navegador!', 'success');
-            };
-            window.clearIndexedDBCache = async () => {
-                await dbClear();
-                showToast('Cache limpo. Recarregando...', 'info');
-                setTimeout(() => location.reload(), 450);
-            };
-            window.exportPublishedHTML = () => {
-                const clone = document.documentElement.cloneNode(true);
-                clone.querySelectorAll('#editor-toolbar, #return-edit-btn, .editor-only').forEach((n) => n.remove());
-                const b = clone.querySelector('body');
-                if (b) b.classList.remove('editor-active');
-                const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'index.html';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('HTML público exportado!', 'success');
-            };
-
-            // Delegação global de eventos (sobrevive a restaurações do IndexedDB)
-            document.addEventListener('dblclick', (e) => {
-                if (!isEditorActive) return;
-                if (e.target.closest('.modal-backdrop, #editor-toolbar')) return;
-                const t = e.target.closest('[data-editable="text"]');
-                if (!t) return;
-                e.preventDefault();
-                e.stopPropagation();
-                window.openTextEditor(t);
-            }, true);
-
-            document.addEventListener('click', (e) => {
-                if (!isEditorActive) return;
-                if (e.target.closest('.modal-backdrop, #editor-toolbar, .showroom-edit-btn, .card-delete-btn')) return;
-                const img = e.target.closest('img.editable-img, [data-editable="image"]');
-                if (img && img.tagName === 'IMG') {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    window.openImageEditor(img);
-                    return;
-                }
-                const lnk = e.target.closest('[data-editable="link"]');
-                if (lnk) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    window.openLinkEditor(lnk);
-                }
-            }, true);
 
             window.addEventListener('resize', syncOffsets);
-
-            window.addEventListener('DOMContentLoaded', async () => {
-                try {
-                    const savedMain = await dbGet(KEY_MAIN);
-                    if (savedMain && typeof savedMain === 'string' && savedMain.trim()) {
-                        const main = getEl('main-site-content');
-                        if (main) main.innerHTML = savedMain;
-                    }
-                    const savedFooter = await dbGet(KEY_FOOTER);
-                    if (savedFooter && typeof savedFooter === 'string' && savedFooter.trim()) {
-                        const footer = document.querySelector('footer');
-                        if (footer) footer.innerHTML = savedFooter;
-                    }
-                    const savedDetails = await dbGet(KEY_DETAILS);
-                    if (savedDetails && typeof savedDetails === 'object') cardDetailsData = savedDetails;
-                } catch (err) {
-                    // Mantém HTML original se IndexedDB estiver bloqueado
-                }
-                syncCategorySelects();
-                syncOffsets();
-                pushHistory();
-            });
+            window.addEventListener('DOMContentLoaded', syncOffsets);
         })();
     </script>
 
